@@ -22,6 +22,7 @@ ENTRY = 'Flagline Re-checks, which sells: Independent re-checks of AI deliverabl
 def main() -> None:
     assert 1 <= len(ENTRY) <= 1000, "entry must be 1 to 1000 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "REPRODUCED" in ENTRY and "112" in ENTRY, "shift must keep the verdicts and the 112 base"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
@@ -31,3 +32,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Final note: hired at 97 - naming the base value was the whole job.
